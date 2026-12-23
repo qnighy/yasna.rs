@@ -38,7 +38,7 @@ version = "0.2"
 default-features = false
 
 [dependencies.bit-vec]
-version = "0.9.1"
+version = "0.10.0"
 default-features = false
 optional = true
 
