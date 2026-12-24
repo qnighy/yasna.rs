@@ -1,3 +1,7 @@
+# 0.7.0 (unreleased)
+
+- Bump bit-vec version to 0.10
+
 # 0.6.0 (2026-03-13)
 
 - Increase MSRV to 1.60

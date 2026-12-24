@@ -1,6 +1,6 @@
 [package]
 name = "yasna"
-version = "0.6.0"
+version = "0.7.0"
 rust-version = "1.60"
 authors = ["Masaki Hara <ackie.h.gmai@gmail.com>"]
 
@@ -38,7 +38,7 @@ version = "0.2"
 default-features = false
 
 [dependencies.bit-vec]
-version = "0.9.1"
+version = "0.10.0"
 default-features = false
 optional = true
 
