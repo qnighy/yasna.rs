@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DeserializeError"],"struct":["BitVec","Blocks","IntoIter","Iter","IterMut","MutBorrowedBit"],"trait":["BitBlock"]};
