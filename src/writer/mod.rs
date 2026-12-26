@@ -985,6 +985,7 @@ impl<'a> DERWriter<'a> {
                 byte == b' ' ||
                 (b'\'' <= byte && byte <= b':' && byte != b'*') ||
                 byte == b'=' ||
+                byte == b'?' ||
                 (b'A' <= byte && byte <= b'Z') ||
                 (b'a' <= byte && byte <= b'z'),
                 "Invalid PrintableString: {:?} appeared", byte);
