@@ -1341,6 +1341,7 @@ impl<'a, 'b> BERReader<'a, 'b> {
                     byte == b' ' ||
                     (b'\'' <= byte && byte <= b':' && byte != b'*') ||
                     byte == b'=' ||
+                    byte == b'?' ||
                     (b'A' <= byte && byte <= b'Z') ||
                     (b'a' <= byte && byte <= b'z')) {
                     return Err(ASN1Error::new(ASN1ErrorKind::Invalid));

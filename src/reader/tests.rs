@@ -1667,3 +1667,13 @@ fn test_ber_read_overflow() {
     #[cfg(target_pointer_width = "64")]
     assert_eq!(err.kind(), ASN1ErrorKind::IntegerOverflow);
 }
+
+#[test]
+fn test_der_read_printable_string_question_mark() {
+    // '?' is a member of the PrintableString alphabet (X.680, 41.4).
+    let data = [19, 4, 87, 104, 121, 63];
+    let value = parse_der(&data, |reader| {
+        reader.read_printable_string()
+    }).unwrap();
+    assert_eq!(value, "Why?");
+}

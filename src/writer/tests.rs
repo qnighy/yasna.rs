@@ -477,3 +477,12 @@ fn test_der_write_tagged_implicit() {
     });
     assert_eq!(data, vec![131, 1, 10]);
 }
+
+#[test]
+fn test_der_write_printable_string_question_mark() {
+    // '?' is a member of the PrintableString alphabet (X.680, 41.4).
+    let data = construct_der(|writer| {
+        writer.write_printable_string("Why?")
+    });
+    assert_eq!(data, &[19, 4, 87, 104, 121, 63]);
+}
