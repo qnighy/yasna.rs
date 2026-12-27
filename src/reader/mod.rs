@@ -346,7 +346,10 @@ impl<'a> BERReaderImpl<'a> {
                 if skip_depth == 0 {
                     data_pos = Some(self.pos);
                 }
-                let limit = self.pos+length;
+                let limit = match self.pos.checked_add(length) {
+                    Some(l) => l,
+                    None => return Err(ASN1Error::new(ASN1ErrorKind::IntegerOverflow)),
+                };
                 if self.buf.len() < limit {
                     return Err(ASN1Error::new(ASN1ErrorKind::Eof));
                 }

@@ -1667,3 +1667,19 @@ fn test_ber_read_overflow() {
     #[cfg(target_pointer_width = "64")]
     assert_eq!(err.kind(), ASN1ErrorKind::IntegerOverflow);
 }
+
+#[test]
+fn test_ber_skip_overflow() {
+    let data = [136, 136, 255, 255, 255, 255, 255, 255, 255, 255, 10];
+
+    for mode in [BERMode::Ber, BERMode::Der] {
+        let err = parse_ber_general(&data, mode, |reader| {
+            reader.read_tagged_der()
+        }).unwrap_err();
+
+        #[cfg(target_pointer_width = "32")]
+        assert_eq!(err.kind(), ASN1ErrorKind::Eof);
+        #[cfg(target_pointer_width = "64")]
+        assert_eq!(err.kind(), ASN1ErrorKind::IntegerOverflow);
+    }
+}
