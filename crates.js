@@ -1,0 +1,2 @@
+window.ALL_CRATES = [{"c":"bit_vec"},{"c":"deranged"},{"c":"num_bigint"},{"c":"num_conv"},{"c":"num_integer"},{"c":"num_traits"},{"c":"powerfmt"},{"c":"time"},{"c":"time_core"},{"c":"yasna"}];
+//{"start":21,"fragment_lengths":[15,17,19,17,20,19,17,13,18,14]}
