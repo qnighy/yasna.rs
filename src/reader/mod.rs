@@ -991,7 +991,7 @@ impl<'a, 'b> BERReader<'a, 'b> {
             }
             let mut subid : u64 = 0;
             for &b in buf.iter() {
-                if b == 128 {
+                if subid == 0 && b == 128 {
                     return Err(ASN1Error::new(ASN1ErrorKind::Invalid));
                 }
                 subid = subid.checked_mul(128)

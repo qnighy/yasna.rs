@@ -1683,3 +1683,13 @@ fn test_ber_skip_overflow() {
         assert_eq!(err.kind(), ASN1ErrorKind::IntegerOverflow);
     }
 }
+
+#[test]
+fn test_der_read_oid_zero_group() {
+    // 1.2.16384 has a zero base-128 digit inside its last subidentifier.
+    let oid = parse_der(&[6, 4, 42, 0x81, 0x80, 0], |reader| reader.read_oid()).unwrap();
+    assert_eq!(oid.components(), &[1, 2, 16384]);
+
+    // A leading zero group is still invalid.
+    assert!(parse_der(&[6, 3, 42, 0x80, 0], |reader| reader.read_oid()).is_err());
+}
